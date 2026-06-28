@@ -1,0 +1,67 @@
+name: XREALDeskControl
+options:
+  bundleIdPrefix: com.deskcontrol
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    # Leave DEVELOPMENT_TEAM empty for local unsigned dev builds; set it to your
+    # Apple Team ID for a signed/notarized distribution build.
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    SWIFT_STRICT_CONCURRENCY: minimal
+
+targets:
+  XREALDeskControl:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/XREALDeskControl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deskcontrol.XREALDeskControl
+        PRODUCT_NAME: "XREAL DeskControl"
+        INFOPLIST_FILE: Sources/XREALDeskControl/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/XREALDeskControl/App/XREALDeskControl.entitlements
+        # v1 ships unsandboxed: IOHIDManager device enumeration is simplest
+        # without the App Sandbox. See docs/PROTOCOL.md for the sandbox path.
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+
+  XREALDeskControlTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/XREALDeskControlTests
+    dependencies:
+      - target: XREALDeskControl
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.deskcontrol.XREALDeskControlTests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  XREALDeskControl:
+    build:
+      targets:
+        XREALDeskControl: all
+        XREALDeskControlTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - XREALDeskControlTests
+    archive:
+      config: Release

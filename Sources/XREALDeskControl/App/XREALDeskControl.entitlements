@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	  v1 runs UNSANDBOXED (see project.yml: ENABLE_APP_SANDBOX = NO), which is the
+	  simplest way to let IOHIDManager enumerate USB HID devices.
+
+	  If you later enable the App Sandbox for Mac App Store style distribution,
+	  flip these two keys to <true/>. Note that sandboxed IOHIDManager access to
+	  arbitrary vendor devices is restricted and may require a different transport.
+	-->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+	<key>com.apple.security.device.usb</key>
+	<false/>
+</dict>
+</plist>
